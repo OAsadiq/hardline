@@ -2,7 +2,7 @@
 
 A free website security scanner. Enter a URL and get an **A–F grade** with plain-English explanations and copy-paste fixes for Nginx, Apache, Vercel and Netlify.
 
-> Status: scanner core + API. Web UI coming next.
+> Status: scanner core, API and web UI.
 
 ## What it checks
 
@@ -29,12 +29,19 @@ A scanner fetches URLs typed by strangers, which makes it a classic **SSRF** tar
 
 ## Usage
 
-Requires Node 20+. No dependencies.
+Requires Node 20+. The scanner itself has no runtime dependencies; the web UI uses React, Vite and Tailwind.
 
 ```bash
+npm install
+npm run dev                   # web UI at http://localhost:5173 (serves /api/scan locally)
 npm test                      # unit tests (node:test)
 npm run scan -- example.com   # scan from the command line
+npm run build                 # production build to dist/
 ```
+
+Deploy: import the repo on Vercel. `vercel.json` builds the UI, runs `api/scan.js` as a serverless function, and gives Hardline's own pages strict security headers.
+
+Report links: `https://<your-domain>/?site=example.com` opens and runs a scan.
 
 API (Vercel serverless): `GET /api/scan?url=example.com` returns a JSON report:
 
@@ -48,8 +55,8 @@ Each check has a weight; pass = full credit, warning = half, fail = none, info =
 
 ## Roadmap
 
-- [ ] Web UI: URL input, progress, report card with expandable fixes
-- [ ] Shareable report links and a grade badge
+- [x] Web UI: URL input, progress, report card with expandable fixes
+- [ ] Saved report links and a grade badge
 - [ ] Shared rate-limit store for multiple serverless instances
 - [ ] Scan history and "score over time"
 - [ ] CLI package and a GitHub Action that fails builds when headers regress
