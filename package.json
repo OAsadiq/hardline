@@ -1,0 +1,12 @@
+{
+  "name": "hardline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Website security scanner: SSL, security headers, cookies and DNS, graded A–F with plain-English fixes.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "scan": "node bin/scan.js"
+  },
+  "engines": { "node": ">=20" }
+}
