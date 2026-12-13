@@ -3,10 +3,29 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Website security scanner: SSL, security headers, cookies and DNS, graded A–F with plain-English fixes.",
+  "description": "Website security scanner: SSL, security headers, cookies and DNS, graded A\u2013F with plain-English fixes.",
   "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
     "test": "node --test test/*.test.js",
     "scan": "node bin/scan.js"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.10",
+    "@types/node": "^22.15.30",
+    "@types/react": "^18.3.23",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.5.2",
+    "tailwindcss": "^4.1.10",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
 }
